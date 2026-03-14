@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Reddit Post Organizer",
+  "version": "1.0",
+  "description": "Automatically organizes saved Reddit posts into folders based on their subreddit.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["*://*.reddit.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.reddit.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Reddit Organizer"
+  }
+}
